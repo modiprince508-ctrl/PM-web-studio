@@ -1,16 +1,67 @@
-# React + Vite
+# PM Web Studio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Agency portfolio and lead-management web application for **PM Web Studio**, built with React, Vite, Tailwind CSS, Framer Motion, and Supabase.
 
-Currently, two official plugins are available:
+**Live Website:** [pm-web-studio.pages.dev](https://pm-web-studio.pages.dev)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Overview & Purpose
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+PM Web Studio showcases web design and development services for local businesses while providing a structured enquiry intake and an authenticated admin dashboard for managing incoming client leads.
 
-## Expanding the Oxlint configuration
+## Key Features (Verified from Source)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- **Multi-Page Agency Experience:** Client-side routing via `react-router-dom` across `Home`, `Services`, `Work`, `About`, and `Contact` (`src/App.jsx`).
+- **Service-Aware Enquiry Form:** Interactive contact flow (`src/pages/Contact.jsx`) mapping selected services to estimated budget tiers and storing enquiries in Supabase.
+- **Admin Lead Management:** Protected `/admin` routes (`AdminLogin.jsx`, `AdminDashboard.jsx`, `AdminLayout.jsx`) backed by Supabase authentication.
+- **Motion & UI:** Smooth scroll-triggered reveal animations using `framer-motion` and icons from `lucide-react`.
+
+## Technology Stack
+
+- **Frontend:** React 19, Vite 8, React Router v7, Tailwind CSS v4, Framer Motion, Lucide React
+- **Backend / Database:** Supabase (`@supabase/supabase-js`)
+- **Linting:** Oxlint (`.oxlintrc.json`)
+
+## Project Structure
+
+```text
+├── public/               # Static assets and _redirects for SPA routing
+├── src/
+│   ├── components/       # Navbar, Footer, Logo, AdminLayout
+│   ├── lib/supabase.js   # Supabase client initialization
+│   ├── pages/            # Home, Services, Work, About, Contact
+│   └── pages/admin/      # AdminLogin, AdminDashboard
+├── .env.example          # Required environment variable keys
+├── package.json
+└── vite.config.js
+```
+
+## Installation & Local Setup
+
+```bash
+git clone https://github.com/modiprince508-ctrl/PM-web-studio.git
+cd PM-web-studio
+npm install
+```
+
+### Environment Configuration
+
+Copy `.env.example` to `.env` and populate your own Supabase project credentials:
+
+```env
+VITE_SUPABASE_URL=
+VITE_SUPABASE_PUBLISHABLE_KEY=
+```
+
+### Run Locally
+
+```bash
+npm run dev      # Start Vite development server
+npm run build    # Build production bundle
+npm run lint     # Run Oxlint checks
+```
+
+## Deployment
+
+Deployed as a static Vite build on Cloudflare Pages (`public/_redirects` handles SPA client-side routing) at [pm-web-studio.pages.dev](https://pm-web-studio.pages.dev).
