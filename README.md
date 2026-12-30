@@ -65,3 +65,7 @@ npm run lint     # Run Oxlint checks
 ## Deployment
 
 Deployed as a static Vite build on Cloudflare Pages (`public/_redirects` handles SPA client-side routing) at [pm-web-studio.pages.dev](https://pm-web-studio.pages.dev).
+
+## Author
+
+Built and maintained by **Prince Modi** — [Portfolio](https://princemodi.vercel.app/) · [GitHub](https://github.com/modiprince508-ctrl)
